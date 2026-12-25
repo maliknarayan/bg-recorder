@@ -1,0 +1,12 @@
+build/
+.gradle/
+local.properties
+.idea/
+*.iml
+captures/
+.trace-mcp/
+
+# signing material must never reach the repo
+*.jks
+*.keystore
+keystore.properties
