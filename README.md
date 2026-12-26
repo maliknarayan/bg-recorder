@@ -7,9 +7,12 @@ Built for personal use on a single device. Not on any app store.
 ## What it does
 
 - Records 10-minute HD segments back to back until stopped.
+- Live elapsed timer and segment count on the main screen, and in the notification.
+- Recordings screen: every clip with date, duration and size; tap to play in-app, long-press to delete.
 - Files land in the app's private external directory: `Android/data/com.bgrecorder.app/files/Movies/Recordings/`.
-- Persistent notification while recording, with a Stop action.
-- Biometric / device-credential prompt on app launch, when the device has one configured.
+- Stops itself when free space drops below 400 MB, rather than writing a segment it cannot finish.
+- Persistent notification while recording, with a Stop action and a running clock.
+- Biometric / device-credential prompt whenever the app is locked, when the device has one configured. The app re-locks every time the task leaves the foreground, and the unlocked flag lives in memory only, so process death re-locks it. The recordings list and player refuse to render while locked and bounce back to the prompt.
 - `FLAG_SECURE` on the activity — blocks screenshots and hides content from the recents thumbnail.
 
 ## Privacy posture
@@ -55,11 +58,12 @@ The run fails loudly if the secrets are missing, verifies the signature after bu
 
 ## Known gaps
 
-These are real and unfixed — the app works, but it has not been hardened or run on a device.
+These are real and unfixed. Nothing here has been run on a device.
 
-- `RecorderService` returns `START_STICKY`. If Android kills the service, it restarts in the background and `startForeground()` with a camera type throws `ForegroundServiceStartNotAllowedException` on Android 12+. Likely crash loop under memory pressure.
-- No storage cap and no retention policy. HD video runs roughly 0.5–1 GB per hour and will fill the device until writes fail silently.
-- Segment rollover unbinds and rebinds the camera, so roughly half a second is lost at each 10-minute boundary. Recording is segmented, not continuous.
 - No wakelock. Behaviour with the screen off over long periods is untested.
+- No retention policy. HD video runs roughly 0.5–1 GB per hour; the app stops at 400 MB free, but old clips are never deleted for you.
+- Recording is still segmented. Rollover reuses the bound camera so the gap is small, but it is not one continuous file.
+- No export to the gallery. Clips play inside the app only, and uninstalling deletes them.
+- A clip whose duration reads `00:00:00` is marked "Incomplete" in the list — the segment was cut off before its mp4 trailer was written (battery pull, force stop). It cannot be recovered.
 - `isMinifyEnabled = false` — no shrinking or obfuscation, since there are no ProGuard rules and CameraX would need keep rules.
-- Default launcher icon.
+- Playback controls use the platform `MediaController` over a `FLAG_SECURE` window. Untested on a device.

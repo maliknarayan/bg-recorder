@@ -1,3 +1,32 @@
 <resources>
     <string name="app_name">Recorder</string>
+    <string name="record">Start recording</string>
+    <string name="stop">Stop</string>
+    <string name="back">Back</string>
+    <string name="recordings">Recordings</string>
+    <string name="unlock_title">Unlock Recorder</string>
+
+    <string name="status_ready">Ready</string>
+    <string name="status_recording">Recording · segment %1$d</string>
+
+    <string name="notif_title">Recording</string>
+
+    <string name="empty_recordings">No recordings yet.\nTap the red button on the previous screen to start.</string>
+    <string name="clip_meta">%1$s · %2$s</string>
+    <string name="clip_incomplete">Incomplete — this file will not play</string>
+    <string name="clip_unplayable">This file is damaged and cannot be played</string>
+
+    <plurals name="clip_summary">
+        <item quantity="one">%1$d recording · %2$s</item>
+        <item quantity="other">%1$d recordings · %2$s</item>
+    </plurals>
+
+    <string name="delete_title">Delete recording?</string>
+    <string name="delete_message">%1$s will be permanently deleted. This cannot be undone.</string>
+    <string name="delete">Delete</string>
+
+    <string name="err_permission">Camera and microphone permission are required</string>
+    <string name="err_camera">Camera unavailable — recording stopped</string>
+    <string name="err_start">Could not start recording</string>
+    <string name="err_storage">Storage almost full — recording stopped</string>
 </resources>
